@@ -58,6 +58,8 @@ import { lowlight } from "lowlight/lib/common";
 import { HexBase } from 'vanilla-colorful/lib/entrypoints/hex';
 import { isEqual } from "lodash";
 
+const toPlainJSON = (value) => JSON.parse(JSON.stringify(value));
+
 customElements.define('tiptap-hex-color-picker', HexBase);
 
 let coreExtensions = {
@@ -437,9 +439,19 @@ export default function tiptap({
         },
         updateEditorContent(content) {
             if (editor.isEditable) {
+                // Livewire returns the state through JSON, which drops undefined attributes.
+                // Skip content that only differs that way, otherwise setContent() and the state watcher loop forever.
+                if (content && typeof content === 'object' && isEqual(toPlainJSON(editor.getJSON()), toPlainJSON(content))) {
+                    return;
+                }
+
+                const hadFocus = editor.isFocused;
                 const {from, to} = editor.state.selection;
                 editor.commands.setContent(content, true);
-                editor.chain().focus().setTextSelection({from, to}).run();
+
+                if (hadFocus) {
+                    editor.chain().focus().setTextSelection({from, to}).run();
+                }
             }
         },
         refreshEditorContent() {
