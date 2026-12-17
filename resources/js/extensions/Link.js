@@ -45,10 +45,15 @@ export const CustomLink = Link.extend({
       },
       as_button: {
         default: null,
-        parseHTML: element => element.getAttribute('data-as-button'),
+        parseHTML: element => element.getAttribute('data-as-button') === 'true' ? true : null,
         renderHTML: attributes => {
+          // Only links shown as buttons get the attribute, "false" is never rendered.
+          if (attributes.as_button !== true && attributes.as_button !== 'true') {
+            return {}
+          }
+
           return {
-            'data-as-button': attributes.as_button,
+            'data-as-button': 'true',
           }
         }
       },
@@ -56,6 +61,10 @@ export const CustomLink = Link.extend({
         default: null,
         parseHTML: element => element.getAttribute('data-as-button-theme'),
         renderHTML: attributes => {
+          if (! attributes.button_theme) {
+            return {}
+          }
+
           return {
             'data-as-button-theme': attributes.button_theme,
           }

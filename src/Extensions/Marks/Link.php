@@ -59,19 +59,21 @@ class Link extends BaseLink
             'as_button' => [
                 'default' => null,
                 'parseHTML' => function ($DOMNode) {
-                    if ($DOMNode->getAttribute('as_button') === 'true') {
+                    if ($DOMNode->getAttribute('as_button') === 'true' || $DOMNode->getAttribute('data-as-button') === 'true') {
                         return true;
                     }
 
-                    return $DOMNode->getAttribute('data-as-button') ?: null;
+                    return null;
                 },
                 'renderHTML' => function ($attributes) {
-                    if (! property_exists($attributes, 'as_button')) {
+                    $asButton = $attributes->as_button ?? null;
+
+                    if ($asButton !== true && $asButton !== 'true') {
                         return null;
                     }
 
                     return [
-                        'data-as-button' => $attributes->as_button ?? null,
+                        'data-as-button' => 'true',
                     ];
                 },
             ],
