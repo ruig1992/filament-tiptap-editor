@@ -18,6 +18,20 @@ class Link extends BaseLink
         ]);
     }
 
+    /**
+     * Also keeps links that have an id but no href, which are used as anchors.
+     */
+    public function parseHTML(): array
+    {
+        return [
+            ...parent::parseHTML(),
+            [
+                'tag' => 'a[id]',
+                'getAttrs' => fn ($DOMNode) => $DOMNode->hasAttribute('href') ? false : null,
+            ],
+        ];
+    }
+
     public function addAttributes(): array
     {
         return [

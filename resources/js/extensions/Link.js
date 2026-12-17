@@ -12,6 +12,14 @@ export const CustomLink = Link.extend({
     };
   },
 
+  parseHTML() {
+    return [
+      ...(this.parent?.() ?? []),
+      // Links without href but with an id are used as anchors.
+      { tag: 'a[id]:not([href])' },
+    ];
+  },
+
   addAttributes() {
     return {
       href: {
