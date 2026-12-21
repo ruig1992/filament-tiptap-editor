@@ -80,7 +80,7 @@ let coreExtensions = {
     details: [Details, DetailsSummary, DetailsContent],
     grid: [Grid, GridColumn],
     'grid-builder': [GridBuilder, GridBuilderColumn],
-    heading: [Heading.configure({levels: [1, 2, 3, 4, 5, 6]})],
+    heading: [Heading.configure({levels: [2, 3, 4, 5, 6]})],
     highlight: [Highlight],
     hr: [HorizontalRule],
     hurdle: [Hurdle],

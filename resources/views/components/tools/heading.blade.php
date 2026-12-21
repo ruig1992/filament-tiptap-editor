@@ -6,13 +6,6 @@
     :list="false"
 >
     <x-filament-tiptap-editor::button
-        action="editor().chain().focus().toggleHeading({level: 1}).run()"
-        icon="heading-one"
-        :secondary="true"
-        label="{{ trans('filament-tiptap-editor::editor.heading.label') }} 1"
-    />
-
-    <x-filament-tiptap-editor::button
         action="editor().chain().focus().toggleHeading({level: 2}).run()"
         icon="heading-two"
         :secondary="true"
