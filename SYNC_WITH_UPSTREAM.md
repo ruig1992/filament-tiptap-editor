@@ -46,11 +46,11 @@ git commit
 
 ## 4. Push to the fork and tag a new version
 
-Check the version the project currently pins in its `composer.json` (for example `3.5.18.1`) and tag the next one:
+Check the version the project currently pins in its `composer.json` (for example `3.5.20.1`) and tag the next one:
 
 ```bash
 git push origin dev-custom
-git tag 3.5.18.2 && git push origin 3.5.18.2
+git tag 3.5.20.2 && git push origin 3.5.20.2
 ```
 
 ## 5. Update the project that uses this fork
